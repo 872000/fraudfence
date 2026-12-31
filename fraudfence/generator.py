@@ -122,6 +122,12 @@ def generate(n_customers: int = 120, n_days: int = 30, fraud_rate: float = 0.02,
 
     Returns a list of transaction dicts sorted by timestamp.
     """
+    if n_customers < 1:
+        raise ValueError(f"n_customers must be at least 1, got {n_customers}")
+    if n_days < 1:
+        raise ValueError(f"n_days must be at least 1, got {n_days}")
+    if not 0.0 <= fraud_rate <= 1.0:
+        raise ValueError(f"fraud_rate must be between 0 and 1, got {fraud_rate}")
     rng = np.random.default_rng(seed)
     customers = make_customers(rng, n_customers)
     start = datetime(2026, 1, 5, 0, 0, 0)

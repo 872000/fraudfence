@@ -136,6 +136,20 @@ def test_list_cases_rejects_negative_limit(tmp_path):
     conn.close()
 
 
+@pytest.mark.parametrize(
+    "kwargs,match",
+    [
+        ({"n_customers": 0}, "n_customers must be at least 1, got 0"),
+        ({"n_days": 0}, "n_days must be at least 1, got 0"),
+        ({"fraud_rate": 1.5}, "fraud_rate must be between 0 and 1, got 1.5"),
+        ({"fraud_rate": -0.1}, "fraud_rate must be between 0 and 1, got -0.1"),
+    ],
+)
+def test_generate_rejects_invalid_arguments(kwargs, match):
+    with pytest.raises(ValueError, match=match):
+        generate(**kwargs)
+
+
 def test_decide_rejects_bad_verdict(tmp_path):
     conn = review_store.connect(tmp_path / "cases.db")
     with pytest.raises(ValueError, match="fraud.*legit.*'maybe'"):
